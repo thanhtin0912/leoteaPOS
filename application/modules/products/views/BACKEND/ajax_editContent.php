@@ -286,6 +286,49 @@ function showResponse(responseText, statusText, xhr, $form) {
 								<textarea rows="4" name="contentAdmincp" class="form-control"><?php if(isset($result->content)) { print $result->content; }else{ print '';} ?></textarea>
 							</div>
 						</div>
+						<div class="form-group">
+							<label class="control-label col-md-2">Cấu hình thời gian hiển thị:</label>
+							<div class="col-md-2">
+								<label class="radio-inline"><input type="radio" name="isDateApprovedAdmincp" value="0" <?= isset($result->is_date_approved) ? $result->is_date_approved == 0 ? 'checked' : '' : 'checked' ?> > Không</label>
+								<label class="radio-inline"><input type="radio" name="isDateApprovedAdmincp" value="1" <?= isset($result->is_date_approved) ? $result->is_date_approved == 1 ? 'checked' : '' : '' ?> > Có</label>
+							</div>
+						</div>
+						<div class="form-group">
+
+							<label class="control-label col-md-2">Ngày áp dụng trong tuần:</label>
+							<div class="col-md-4">
+								<select class="3col active" multiple="multiple"
+									name="daysApprovedAdmincp[]">
+									<?php $days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];?>
+									<?php foreach ($days as $key => $s) { ?>
+									<?php  
+											$select = '';
+											if (isset($result->days_approved) && $result->days_approved!='') {
+												$daysSelected = explode(',', $result->days_approved);
+												if(in_array($s, $daysSelected)){
+													$select = 'selected="selected"';
+												}
+											}
+											echo $select;
+										?>
+									<option value="<?= $s ?>" <?= $select; ?>><?= $s; ?>
+									</option>
+									<?php } ?>
+								</select>
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<label class="col-sm-2 control-label">Khoản thời gian áp dụng:</label>
+							<div class="col-sm-4">
+								<div class="input-group date-picker input-daterange" data-date-format="yyyy-mm-dd" style="width: 100%;">
+									<input type="text" value="<?= isset($result->start_approved) ? $result->start_approved : '' ?>" class="form-control" name="startApprovedAdmincp">
+									<span class="input-group-addon">to</span>
+									<input type="text" value="<?= isset($result->end_approved) ? $result->end_approved : '' ?>" class="form-control" name="endApprovedAdmincp">
+								</div>
+							</div>
+						</div>
+
 					</div>
 					<div class="form-actions">
 						<div class="row">

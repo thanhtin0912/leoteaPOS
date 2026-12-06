@@ -123,6 +123,23 @@ class Home_model extends CI_Model {
 		$this->db->select('p.*, c.name as cateName');
 		$this->db->where('p.status', 1);
 		$this->db->where('p.delete', 0);
+
+		$now = date('Y-m-d H:i:s');
+		$days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+		$today = $days[((int) date('N')) - 1];
+
+		$this->db->where("(
+			p.is_date_approved = 0
+			OR (
+				p.is_date_approved = 1
+				AND p.start_approved IS NOT NULL
+				AND p.end_approved IS NOT NULL
+				AND p.start_approved <= " . $this->db->escape($now) . "
+				AND p.end_approved >= " . $this->db->escape($now) . "
+				AND FIND_IN_SET(" . $this->db->escape($today) . ", p.days_approved) > 0
+			)
+		)", NULL, false);
+
 		$this->db->from(PREFIX.$this->tbl_products." p");
 		$this->db->join(PREFIX.$this->tbl_cate." c", 'p.type = c.id', "left");
 		$query = $this->db->get();

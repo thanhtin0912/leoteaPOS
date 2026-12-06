@@ -126,6 +126,10 @@ class Products_model extends CI_Model {
 				'sales'=> trim($this->input->post('salesAdmincp', true)),
 				'status'=> $this->input->post('statusAdmincp'),
 				'is_promotion'=> $this->input->post('isPromotionAdmincp'),
+				'is_date_approved' => $this->input->post('isDateApprovedAdmincp'),
+				'days_approved' => implode(',', (array) $this->input->post('daysApprovedAdmincp', true)),
+				'start_approved' => $this->formatApprovedDate($this->input->post('startApprovedAdmincp')),
+				'end_approved' => $this->formatApprovedDate($this->input->post('endApprovedAdmincp'), true),
 				'created'=> date('Y-m-d H:i:s',time()),
 			);
 			if($this->db->insert(PREFIX.$this->table,$data)){
@@ -164,6 +168,10 @@ class Products_model extends CI_Model {
 				'favorite'=> trim($this->input->post('favoriteAdmincp', true)),
 				'sales'=> trim($this->input->post('salesAdmincp', true)),
 				'is_promotion'=> $this->input->post('isPromotionAdmincp'),
+				'is_date_approved' => $this->input->post('isDateApprovedAdmincp'),
+				'days_approved' => implode(',', (array) $this->input->post('daysApprovedAdmincp', true)),
+				'start_approved' => $this->formatApprovedDate($this->input->post('startApprovedAdmincp')),
+				'end_approved' => $this->formatApprovedDate($this->input->post('endApprovedAdmincp'), true),
 				'status'=> $this->input->post('statusAdmincp'),
 			);
 			modules::run('admincp/saveLog',$this->module,$this->input->post('hiddenIdAdmincp'),'','Update',$result,$data);
@@ -282,4 +290,26 @@ class Products_model extends CI_Model {
 		}
 	}
 	/*--------------------END FRONTEND--------------------*/
+
+	private function formatApprovedDate($date, $endOfDay = false){
+		$date = trim((string) $date);
+		if($date === ''){
+			return null;
+		}
+
+		$parsed = DateTime::createFromFormat('d/m/Y', $date);
+		if($parsed === false){
+			$parsed = DateTime::createFromFormat('Y-m-d H:i:s', $date);
+		}
+		if($parsed === false){
+			$parsed = DateTime::createFromFormat('Y-m-d', $date);
+		}
+
+		if($parsed === false){
+			return null;
+		}
+
+		$time = $endOfDay ? '23:59:59' : '00:00:00';
+		return $parsed->format('Y-m-d').' '.$time;
+	}
 }
