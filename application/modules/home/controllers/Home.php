@@ -123,6 +123,12 @@ class Home extends MX_Controller {
 		$data['orders'] = $this->home->getListOrdersToCancel();
 		$data['banking'] = $this->home->getListOrdersToPaymentBanking();
 		$data['info'] = $this->home->getInfoSite();
+		$info = $this->session->userdata('userLogin');
+		$data['store'] = null;
+		if($info) {
+			$data['store'] = $this->home->getInfoStore($info->storeId);
+		}
+
 		$data['cart'] =$this->getListCart();
 		$data['countCart'] = $this->countSessionCart();
 		$this->template->write_view('content', 'delivery', $data);
