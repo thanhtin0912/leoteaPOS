@@ -150,6 +150,20 @@ function showResponse(responseText, statusText, xhr, $form) {
 								<textarea rows="4" name="contentAdmincp" class="form-control"><?php if(isset($result->content)) { print $result->content; }else{ print '';} ?></textarea>
 							</div>
 						</div>
+						<div class="form-group">
+							<label class="control-label col-md-2">Số TÀI KHOẢN <span class="required" aria-required="true">*</span></label>
+							<div class="col-md-3"><input value="<?php if(isset($result->bank_number)) { print $result->bank_number; }else{ print '';} ?>" type="text" name="bank_numberAdmincp" id="bank_numberAdmincp" class="form-control"/></div>
+
+							<label class="control-label col-md-2">Chủ TÀI KHOẢN <span class="required" aria-required="true">*</span></label>
+							<div class="col-md-3"><input value="<?php if(isset($result->bank_name)) { print $result->bank_name; }else{ print '';} ?>" type="text" name="bank_nameAdmincp" id="bank_nameAdmincp" class="form-control"/></div>					
+						</div>
+						<div class="form-group">
+							<label class="control-label col-md-2">Mã ngân hàng <span class="required" aria-required="true">*</span></label>
+							<div class="col-md-3"><input value="<?php if(isset($result->bank_code)) { print $result->bank_code; }else{ print '';} ?>" type="text" name="bank_codeAdmincp" id="bank_codeAdmincp" class="form-control"/></div>
+
+							<label class="control-label col-md-2">Tên Ngân Hàng <span class="required" aria-required="true">*</span></label>
+							<div class="col-md-3"><input value="<?php if(isset($result->bank_branch)) { print $result->bank_branch; }else{ print '';} ?>" type="text" name="bank_branchAdmincp" id="bank_branchAdmincp" class="form-control"/></div>					
+						</div>
 
 					</div>
 					<div class="form-actions">

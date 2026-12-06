@@ -77,6 +77,10 @@ class Stores_model extends CI_Model {
 				'code'=> trim($this->input->post('codeAdmincp', true)),
 				'condition'=> trim($this->input->post('conditionAdmincp', true)),
 				'shippingfee'=> trim($this->input->post('shippingfeeAdmincp', true)),
+				'bank_number'=> trim($this->input->post('bank_numberAdmincp', true)),
+				'bank_name'=> trim($this->input->post('bank_nameAdmincp', true)),
+				'bank_code'=> trim($this->input->post('bank_codeAdmincp', true)),
+				'bank_branch'=> trim($this->input->post('bank_branchAdmincp', true)),
 				'status'=> $this->input->post('statusAdmincp'),
 				'created'=> date('Y-m-d H:i:s',time()),
 			);
@@ -108,6 +112,10 @@ class Stores_model extends CI_Model {
 				'address'=> trim($this->input->post('addressAdmincp', true)),
 				'condition'=> trim($this->input->post('conditionAdmincp', true)),
 				'shippingfee'=> trim($this->input->post('shippingfeeAdmincp', true)),
+				'bank_number'=> trim($this->input->post('bank_numberAdmincp', true)),
+				'bank_name'=> trim($this->input->post('bank_nameAdmincp', true)),
+				'bank_code'=> trim($this->input->post('bank_codeAdmincp', true)),
+				'bank_branch'=> trim($this->input->post('bank_branchAdmincp', true)),
 				'status'=> $this->input->post('statusAdmincp'),
 			);
 			modules::run('admincp/saveLog',$this->module,$this->input->post('hiddenIdAdmincp'),'','Update',$result,$data);
