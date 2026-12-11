@@ -76,6 +76,23 @@ function showResponse(responseText, statusText, xhr, $form) {
 	}
 }
 </script>
+<style>
+/* Phân vùng cấu hình thời gian hiển thị */
+.time-config-section-heading {
+	margin: 20px 0 10px;
+	padding: 10px 15px;
+	background: #f7f9fb;
+	border-left: 4px solid #36c6d3;
+	border-radius: 4px;
+}
+
+.time-config-section-heading h3 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 600;
+	color: #2f353b;
+}
+</style>
 <!-- BEGIN PAGE HEADER-->
 <h3 class="page-title"><?=$this->session->userdata('Name_Module')?></h3>
 <div class="page-bar">
@@ -171,11 +188,46 @@ function showResponse(responseText, statusText, xhr, $form) {
 							</div>
 						</div>
 						<div class="form-group">
+							<label class="control-label col-md-2">Hình ảnh: <span class="required" aria-required="true">*</span></label>
+							<div class="col-md-3">
+								<div class="fileinput fileinput-new" data-provides="fileinput">
+									<?php if(isset($result->image)){ if($result->image!=''){ ?>
+									<div class="fileinput-new thumbnail" style="width: 150px; height: 150px;">
+										<img src="<?=resizeImage(PATH_URL.DIR_UPLOAD_PRODUCT.$result->image,150, 150)?>" />
+									</div>
+									<?php }} ?>
+									<div class="input-group input-large">
+										<div class="form-control uneditable-input input-fixed input-medium" data-trigger="fileinput">
+											<i class="fa fa-file fileinput-exists"></i>&nbsp; <span class="fileinput-filename">
+											</span>
+										</div>
+										<span class="input-group-addon btn default btn-file">
+										<span class="fileinput-new">
+										Select file </span>
+										<span class="fileinput-exists">
+										Change </span>
+										<input type="file" id="imageAdmincp" name="fileAdmincp[image]">
+										</span>
+										<a href="javascript:;" class="input-group-addon btn red fileinput-exists" data-dismiss="fileinput">
+										Remove </a>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="control-label col-md-2">Mô tả sản phẩm:</label>
+							<div class="col-md-10">
+								<textarea rows="4" name="contentAdmincp" class="form-control"><?php if(isset($result->content)) { print $result->content; }else{ print '';} ?></textarea>
+							</div>
+						</div>
+						<div class="time-config-section-heading"><h3>Size và topping</h3></div>
+						<div class="form-group">
 							<label class="control-label col-md-2">Giá bán: <span class="required" aria-required="true">*</span></label>
 							<div class="col-md-8">
 								<input value="<?php if(isset($result->price)) { print $result->price; }else{ print '';} ?>" type="text" name="priceAdmincp" id="priceAdmincp" class="form-control"/>
 							</div>
 						</div>
+						
 						<?php if(isset($result->price_size)) {
 							$priceSize = unserialize($result->price_size);
 							$priceSize = is_array($priceSize) ? $priceSize : array();
@@ -253,48 +305,17 @@ function showResponse(responseText, statusText, xhr, $form) {
 								</select>
 							</div>
 						</div>
+
+						<!-- Cấu hình thời gian hiển thị sản phẩm -->
+						<div class="time-config-section-heading"><h3>Cấu hình thời gian hiển thị</h3></div>
 						<div class="form-group">
-							<label class="control-label col-md-2">Hình ảnh: <span class="required" aria-required="true">*</span></label>
-							<div class="col-md-3">
-								<div class="fileinput fileinput-new" data-provides="fileinput">
-									<?php if(isset($result->image)){ if($result->image!=''){ ?>
-									<div class="fileinput-new thumbnail" style="width: 150px; height: 150px;">
-										<img src="<?=resizeImage(PATH_URL.DIR_UPLOAD_PRODUCT.$result->image,150, 150)?>" />
-									</div>
-									<?php }} ?>
-									<div class="input-group input-large">
-										<div class="form-control uneditable-input input-fixed input-medium" data-trigger="fileinput">
-											<i class="fa fa-file fileinput-exists"></i>&nbsp; <span class="fileinput-filename">
-											</span>
-										</div>
-										<span class="input-group-addon btn default btn-file">
-										<span class="fileinput-new">
-										Select file </span>
-										<span class="fileinput-exists">
-										Change </span>
-										<input type="file" id="imageAdmincp" name="fileAdmincp[image]">
-										</span>
-										<a href="javascript:;" class="input-group-addon btn red fileinput-exists" data-dismiss="fileinput">
-										Remove </a>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="form-group">
-							<label class="control-label col-md-2">Mô tả sản phẩm:</label>
-							<div class="col-md-10">
-								<textarea rows="4" name="contentAdmincp" class="form-control"><?php if(isset($result->content)) { print $result->content; }else{ print '';} ?></textarea>
-							</div>
-						</div>
-						<div class="form-group">
-							<label class="control-label col-md-2">Cấu hình thời gian hiển thị:</label>
+							<label class="control-label col-md-2">Cho phép hiển thị:</label>
 							<div class="col-md-2">
 								<label class="radio-inline"><input type="radio" name="isDateApprovedAdmincp" value="0" <?= isset($result->is_date_approved) ? $result->is_date_approved == 0 ? 'checked' : '' : 'checked' ?> > Không</label>
 								<label class="radio-inline"><input type="radio" name="isDateApprovedAdmincp" value="1" <?= isset($result->is_date_approved) ? $result->is_date_approved == 1 ? 'checked' : '' : '' ?> > Có</label>
 							</div>
 						</div>
 						<div class="form-group">
-
 							<label class="control-label col-md-2">Ngày áp dụng trong tuần:</label>
 							<div class="col-md-4">
 								<select class="3col active" multiple="multiple"
@@ -328,7 +349,70 @@ function showResponse(responseText, statusText, xhr, $form) {
 								</div>
 							</div>
 						</div>
-
+						<!-- Cấu hình KM free up size -->
+						<div class="time-config-section-heading"><h3>Cấu hình KM free up size</h3></div>
+						<div class="form-group">
+							<label class="control-label col-md-2">Cho phép Free up size:</label>
+							<div class="col-md-2">
+								<label class="radio-inline"><input type="radio" name="isFreeupAdmincp" value="0" <?= isset($result->is_free_up) ? $result->is_free_up == 0 ? 'checked' : '' : 'checked' ?> > Không</label>
+								<label class="radio-inline"><input type="radio" name="isFreeupAdmincp" value="1" <?= isset($result->is_free_up) ? $result->is_free_up == 1 ? 'checked' : '' : '' ?> > Có</label>
+							</div>
+							<label class="control-label col-md-2">Size Free up: </label>
+							<div class="col-md-2">
+								<select class="select form-control"  data-size="8" name="sizeFreeupAdmincp">
+									<option value="">None</option>
+									<?php foreach ($productSize as $key => $z): ?>
+										<?php  
+											$select = '';
+											if (isset($result->size_free_up)) {
+												if($result->size_free_up == $z->name){
+													$select = 'selected="selected"';
+												}
+											}
+										?>
+										<option value="<?= $z->name; ?>" <?= $select; ?> ><?= $z->name; ?></option>
+									<?php endforeach; ?>
+								</select>
+							</div>
+							<label class="control-label col-md-2">Giá free up (+ thêm): </label>
+							<div class="col-md-1">
+								<input value="<?php if(isset($result->price_free_up)) { print $result->price_free_up; }else{ print 0;} ?>" type="text" name="priceFreeupAdmincp" id="priceFreeupAdmincp" class="form-control"/>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="control-label col-md-2">Ngày áp dụng trong tuần:</label>
+							<div class="col-md-4">
+								<select class="3col active" multiple="multiple"
+									name="daysApprovedFreeupAdmincp[]">
+									<?php $days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];?>
+									<?php foreach ($days as $key => $s) { ?>
+									<?php  
+											$select = '';
+											if (isset($result->days_approved_free_up) && $result->days_approved_free_up!='') {
+												$daysSelected = explode(',', $result->days_approved_free_up);
+												if(in_array($s, $daysSelected)){
+													$select = 'selected="selected"';
+												}
+											}
+											echo $select;
+										?>
+									<option value="<?= $s ?>" <?= $select; ?>><?= $s; ?>
+									</option>
+									<?php } ?>
+								</select>
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<label class="col-sm-2 control-label">Khoản thời gian áp dụng:</label>
+							<div class="col-sm-4">
+								<div class="input-group date-picker input-daterange" data-date-format="yyyy-mm-dd" style="width: 100%;">
+									<input type="text" value="<?= isset($result->start_approved_free_up) ? $result->start_approved_free_up : '' ?>" class="form-control" name="startApprovedFreeupAdmincp">
+									<span class="input-group-addon">to</span>
+									<input type="text" value="<?= isset($result->end_approved_free_up) ? $result->end_approved_free_up : '' ?>" class="form-control" name="endApprovedFreeupAdmincp">
+								</div>
+							</div>
+						</div>
 					</div>
 					<div class="form-actions">
 						<div class="row">

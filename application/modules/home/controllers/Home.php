@@ -939,6 +939,37 @@ class Home extends MX_Controller {
 				$req[$key]->price_size = $formatSize;
 			}
 			$req[$key]->image = $item->image;
+			$now = time();
+			
+			if ($item->is_free_up) {
+				$currentDay = date('D');
+				$isFreeUpApproved = true;
+
+				if (!empty($item->days_approved_free_up)) {
+					$approvedDays = array_map('trim', explode(',', $item->days_approved_free_up));
+					if (!in_array($currentDay, $approvedDays, true)) {
+						$isFreeUpApproved = false;
+					}
+				}
+
+				if (!empty($item->start_approved_free_up)) {
+					$startFreeUp = strtotime($item->start_approved_free_up);
+					if ($startFreeUp !== false && $now < $startFreeUp) {
+						$isFreeUpApproved = false;
+					}
+				}
+
+				if (!empty($item->end_approved_free_up)) {
+					$endFreeUp = strtotime($item->end_approved_free_up);
+					if ($endFreeUp !== false && $now > $endFreeUp) {
+						$isFreeUpApproved = false;
+					}
+				}
+				if ($isFreeUpApproved) {
+					$req[$key]->price_size = array_merge($req[$key]->price_size, [ $item->size_free_up.'-US' => $item->price_free_up ]);
+				}
+				$req[$key]->price_size = array_filter($req[$key]->price_size, fn($value) => $value !== '');
+			} 
 		}
 		return $req;
 	}
@@ -1050,6 +1081,8 @@ class Home extends MX_Controller {
 		if($cart_products) {
 			foreach ($cart_products as $key => $p) {
 				$dataProduct = $this->home->getProduct($p->id);
+				// var_dump($dataProduct); // Debug: Kiểm tra dữ liệu sản phẩm
+				// exit();
 				if($dataProduct) {
 					$productCart = new StdClass;
 					$productCart->id = $p->id;
@@ -1061,7 +1094,10 @@ class Home extends MX_Controller {
 					$productCart->isCupCustomer = $p->isCupCustomer;
 					$productCart->totalPriceSize = 0;
 					$productCart->isPromotion= $dataProduct[0]->is_promotion || 0;
-					if($p->size!='') {
+					$formatSize = explode("-", $p->size);
+					if($p->size!='' && count($formatSize) > 0  && $formatSize[0] === $dataProduct[0]->size_free_up) {
+						$productCart->totalPriceSize = $dataProduct[0]->price_free_up;
+					} else {
 						$dataPriceSize = unserialize($dataProduct[0]->price_size);
 						$productCart->totalPriceSize = $dataPriceSize[$p->size];
 					}

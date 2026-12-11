@@ -130,6 +130,14 @@ class Products_model extends CI_Model {
 				'days_approved' => implode(',', (array) $this->input->post('daysApprovedAdmincp', true)),
 				'start_approved' => $this->formatApprovedDate($this->input->post('startApprovedAdmincp')),
 				'end_approved' => $this->formatApprovedDate($this->input->post('endApprovedAdmincp'), true),
+				// product free up size
+				'is_free_up' => $this->input->post('isFreeupAdmincp'),
+				'size_free_up' => $this->input->post('sizeFreeupAdmincp'),
+				'price_free_up' => $this->input->post('priceFreeupAdmincp'),
+				'days_approved_free_up' => implode(',', (array) $this->input->post('daysApprovedFreeupAdmincp', true)),
+				'start_approved_free_up' => $this->formatApprovedDate($this->input->post('startApprovedFreeupAdmincp')),
+				'end_approved_free_up' => $this->formatApprovedDate($this->input->post('endApprovedFreeupAdmincp'), true),
+
 				'created'=> date('Y-m-d H:i:s',time()),
 			);
 			if($this->db->insert(PREFIX.$this->table,$data)){
@@ -172,6 +180,12 @@ class Products_model extends CI_Model {
 				'days_approved' => implode(',', (array) $this->input->post('daysApprovedAdmincp', true)),
 				'start_approved' => $this->formatApprovedDate($this->input->post('startApprovedAdmincp')),
 				'end_approved' => $this->formatApprovedDate($this->input->post('endApprovedAdmincp'), true),
+				'is_free_up' => $this->input->post('isFreeupAdmincp'),
+				'size_free_up' => $this->input->post('sizeFreeupAdmincp'),
+				'price_free_up' => $this->input->post('priceFreeupAdmincp'),
+				'days_approved_free_up' => implode(',', (array) $this->input->post('daysApprovedFreeupAdmincp', true)),
+				'start_approved_free_up' => $this->formatApprovedDate($this->input->post('startApprovedFreeupAdmincp')),
+				'end_approved_free_up' => $this->formatApprovedDate($this->input->post('endApprovedFreeupAdmincp'), true),
 				'status'=> $this->input->post('statusAdmincp'),
 			);
 			modules::run('admincp/saveLog',$this->module,$this->input->post('hiddenIdAdmincp'),'','Update',$result,$data);

@@ -1,3 +1,37 @@
+
+<style>
+
+.card-product-option-item .size-radio-label {
+  position: relative;
+  overflow: visible !important;
+}
+
+/* Nút có chứa .promo-tag thì highlight nhẹ viền khi chưa chọn */
+.card-product-option-item:has(.promo-tag) .size-radio-input:not(:checked) + .size-radio-label {
+  border-color: #ef9a9a;
+  background-color: #fffafa;
+}
+
+/* Tag khuyến mãi (hỗ trợ cả chữ dài như "Free up") */
+.card-product-option-item .size-radio-label .promo-tag {
+  position: absolute;
+  top: -8px;
+  left: 8px;
+  z-index: 5;
+  display: inline-block;
+  white-space: nowrap;
+  background: linear-gradient(135deg, #ff5252, #d32f2f);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.1;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.2px;
+  box-shadow: 0 2px 4px rgba(211, 47, 47, 0.25);
+  pointer-events: none;
+}
+</style>
 <script type="text/javascript">
 
 // hàm này để hiển thị sản phẩm, mình muốn khi click vào sản phẩm giỏ hàng có thể edit đc sản phẩm đó, ví dụ như thay đổi số lượng, chọn size, chọn topping, ghi chú,... nên mình sẽ hiển thị tất cả thông tin sản phẩm trong modal để có thể thao tác dễ dàng hơn
@@ -60,12 +94,18 @@ function quickViewDetailProduct(id) {
 
                 $.each(p.price_size, function(key, value) {
                     if (value != '') {
+                        if (key.indexOf("-") !== -1) {
+                            // Có chứa "-"
+                        }
                         str +=
                             '<div class="card-product-option-item custom-radio mb-0" ><input type="radio" value="' +
                             key + '" ' + (key == p.is_size ? 'checked' : '') +
                             ' name="sizeProduct" id="size' + key + '" onclick="selectSizeProduct()"'
                         str += 'class="size-radio-input" data-size="' + value + '"> <label for="size' +
                             key + '" class="size-radio-label p-1">'
+                        if (key.indexOf("-") !== -1) {
+                            str += '<span class="promo-tag">Free up</span>'
+                        }
                         str += '<div class="size-radio-content">'
                         str += '<p class="size-name"> Size ' + key + ': </p>'
                         str += '<p class="size-price"> <span class="fm-number">' + (Number(p['price']) +
