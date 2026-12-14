@@ -86,7 +86,11 @@ function selectCoupon(code, element) {
             let condition = Number(selected.condition) + Number(selected.discount)
             let items = <?php echo json_encode($cart); ?>;
             items.forEach(item => {
-                if (item && (item.isPromotion) == 1) {
+                let size = '';
+                if (item && item.size) {
+                    size = item.size ? (String(item.size)) : '';
+                }
+                if (item && (item.isPromotion) == 1 && (!size.includes('-US'))) {
                     amountPromotion = amountPromotion + Number(item.amount);
                 }
             });
