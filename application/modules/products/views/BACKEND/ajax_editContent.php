@@ -181,7 +181,7 @@ function showResponse(responseText, statusText, xhr, $form) {
 								<label class="radio-inline"><input type="radio" name="favoriteAdmincp" value="0" <?= isset($result->favorite) ? $result->favorite == 0 ? 'checked' : '' : '' ?> > Không</label>
 								<label class="radio-inline"><input type="radio" name="favoriteAdmincp" value="1" <?= isset($result->favorite) ? $result->favorite == 1 ? 'checked' : '' : 'checked' ?> > Có</label>
 							</div>
-							<label class="control-label col-md-2">Khuyến mãi:</label>
+							<label class="control-label col-md-2">Khuyến mãi(áp dụng mua 5T1):</label>
 							<div class="col-md-2">
 								<label class="radio-inline"><input type="radio" name="isPromotionAdmincp" value="0" <?= isset($result->is_promotion) ? $result->is_promotion == 0 ? 'checked' : '' : 'checked' ?> > Không</label>
 								<label class="radio-inline"><input type="radio" name="isPromotionAdmincp" value="1" <?= isset($result->is_promotion) ? $result->is_promotion == 1 ? 'checked' : '' : '' ?> > Có</label>
