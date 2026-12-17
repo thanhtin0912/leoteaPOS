@@ -220,10 +220,10 @@ class Report_size extends MX_Controller {
 			foreach($cartDetails as $item){
 				$sizeName = '';
 				if(is_object($item) && isset($item->size)){
-					$size = trim(str_replace('-US', '', $item->size ? (string)$item->size : ''));
+					$size = trim(str_replace('-Up', '', $item->size ? (string)$item->size : ''));
 					$sizeName = $size;
 				}elseif(is_array($item) && isset($item['size'])){
-					$size = trim(str_replace('-US', '', $item['size'] ? (string)$item['size'] : ''));
+					$size = trim(str_replace('-Up', '', $item['size'] ? (string)$item['size'] : ''));
 					$sizeName = $size;
 				}
 
