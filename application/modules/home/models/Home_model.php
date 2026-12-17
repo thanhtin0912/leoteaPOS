@@ -143,11 +143,7 @@ class Home_model extends CI_Model {
 		$this->db->from(PREFIX.$this->tbl_products." p");
 		$this->db->join(PREFIX.$this->tbl_cate." c", 'p.type = c.id', "left");
 		$query = $this->db->get();
-		if($query->result()){
-			return $query->result();
-		}else{
-			return false;
-		}
+		return $query->result();
 	}
 
 	function getProduct($id){
