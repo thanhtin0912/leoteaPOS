@@ -574,10 +574,10 @@ class Home extends MX_Controller {
 				$sizeName = '';
 				// if isCupCustomer là 1 thì không tính size ly vào báo cáo kết ca
 				if(is_object($item) && isset($item->size)){
-					$size = trim(str_replace('-US', '', $item->size ? (string)$item->size : ''));
+					$size = trim(str_replace('-Up', '', $item->size ? (string)$item->size : ''));
 					$sizeName = $size;
 				}elseif(is_array($item) && isset($item['size'])){
-					$size = trim(str_replace('-US', '', $item['size'] ? (string)$item['size'] : ''));
+					$size = trim(str_replace('-Up', '', $item['size'] ? (string)$item['size'] : ''));
 					$sizeName = $size;
 				}
 
@@ -968,7 +968,7 @@ class Home extends MX_Controller {
 					}
 				}
 				if ($isFreeUpApproved) {
-					$req[$key]->price_size = array_merge($req[$key]->price_size, [ $item->size_free_up.'-US' => $item->price_free_up ]);
+					$req[$key]->price_size = array_merge($req[$key]->price_size, [ $item->size_free_up.'-Up' => $item->price_free_up ]);
 				}
 				$req[$key]->price_size = array_filter($req[$key]->price_size, fn($value) => $value !== '');
 			} 

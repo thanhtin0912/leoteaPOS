@@ -90,7 +90,7 @@ function selectCoupon(code, element) {
                 if (item && item.size) {
                     size = item.size ? (String(item.size)) : '';
                 }
-                if (item && (item.isPromotion) == 1 && (!size.includes('-US'))) {
+                if (item && (item.isPromotion) == 1 && (!size.includes('-Up'))) {
                     amountPromotion = amountPromotion + Number(item.amount);
                 }
             });
